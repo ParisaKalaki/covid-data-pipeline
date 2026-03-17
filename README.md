@@ -19,6 +19,20 @@ See the architecture here:
 
 ![COVID Data Pipeline Architecture](docs/architecture.png)
 
+## Dashboard Screenshots
+
+### 2020 covid cases
+
+![Dashboard 2020 covid cases](dashboard/screen-shots/2020-covid-cases.png)
+
+### 2021 covid cases
+
+![Dashboard 2021 covid cases](dashboard/screen-shots/2021-covid-cases.png)
+
+### 2022 covid cases
+
+![Dashboard 2022 covid cases](dashboard/screen-shots/2022-covid-cases.png)
+
 ## Project Structure
 
 ```text
