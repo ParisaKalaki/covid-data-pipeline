@@ -20,8 +20,8 @@ spark = (
 # Paths
 PROJECT_ROOT = Path.home() / "projects" / "covid_data_pipeline"
 RAW_PATH = str(PROJECT_ROOT / "data" / "us-counties-*.csv")
-PROCESSED_PATH = str(PROJECT_ROOT / "data" / "processed" / "all_years")
-
+#PROCESSED_PATH = str(PROJECT_ROOT / "data" / "processed" / "all_years")
+PROCESSED_PATH = "gs://covid-data-pipeline-490402-data-lake-bucket/processed/all_years"
 # Read CSV datasets
 df = spark.read.option("header", True).option("inferSchema", True).csv(RAW_PATH)
 
@@ -35,15 +35,10 @@ df = df.filter((col("date") >= "2020-03-01") & (col("date") <= "2022-12-31"))
 df = df.withColumn("year", year(col("date")))
 df = df.withColumn("month", month(col("date")))
 
-# Random sampling (10%)
-df_sampled = df.sample(fraction=0.1, seed=42)
-
-# Repartition for distributed output
-OUTPUT_PARTITIONS = 4
-df_sampled = df_sampled.repartition(OUTPUT_PARTITIONS)
+df_processed = df.repartition(4)
 
 # Write Parquet partitioned by year
-df_sampled.write \
+df_processed.write \
     .mode("overwrite") \
     .partitionBy("year") \
     .parquet(PROCESSED_PATH)

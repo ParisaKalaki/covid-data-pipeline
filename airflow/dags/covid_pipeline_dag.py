@@ -102,4 +102,4 @@ with DAG(
 
     # Task dependencies
     upload_raw >> transform_data >> upload_parquet
-    upload_parquet >> load_bigquery_2020 >> load_bigquery_2021 >> load_bigquery_2022 >> create_tables
+    upload_parquet >> [load_bigquery_2020, load_bigquery_2021, load_bigquery_2022] >> create_tables
